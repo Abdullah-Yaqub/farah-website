@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف إنجاز | فرح زبير محمد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fdf4ff 0%, #ede9fe 50%, #e0e7ff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #334155;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .diary-page {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px dashed rgba(236, 72, 153, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 0 20px rgba(255, 255, 255, 0.6);
+            position: relative;
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 130px;
+            height: 35px;
+            background: rgba(253, 164, 175, 0.7);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        
+        .washi-tape::after, .washi-tape::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 100%;
+            top: 0;
+            background: inherit;
+        }
+        .washi-tape::before {
+            left: -6px;
+            clip-path: polygon(100% 0, 0 0, 50% 50%, 0 100%, 100% 100%);
+        }
+        .washi-tape::after {
+            right: -6px;
+            clip-path: polygon(0 0, 100% 0, 50% 50%, 100% 100%, 0 100%);
+        }
+
+        .washi-blue { background: rgba(147, 197, 253, 0.7); transform: translateX(-50%) rotate(2deg); }
+        .washi-purple { background: rgba(196, 181, 253, 0.7); transform: translateX(-50%) rotate(-1deg); }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            z-index: 1;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: -15px;
+            right: -15px;
+            height: 14px;
+            background: rgba(252, 165, 165, 0.4);
+            border-radius: 10px;
+            z-index: -1;
+            transform: rotate(-2deg);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(4deg); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 6s ease-in-out infinite 2s;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.8)); }
+        }
+        .star-glow {
+            animation: pulse-glow 3s infinite;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+
+        .bg-shape {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @media print {
+            body { 
+                background: white !important; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print { display: none !important; }
+            .diary-page { 
+                background: #f8fafc !important; 
+                box-shadow: none !important; 
+                border: 2px dashed #cbd5e1 !important; 
+                break-inside: avoid;
+                margin-bottom: 24px;
+                padding: 1.5rem !important;
+            }
+            .page-break { break-after: page; }
+            .print-grid { 
+                display: block !important; 
+                overflow: visible !important; 
+            }
+            .print-item { 
+                width: 100% !important; 
+                margin-bottom: 20px !important; 
+                break-inside: avoid; 
+            }
+            .print-item > div {
+                transform: none !important;
+                box-shadow: none !important;
+                border: 2px solid #e2e8f0 !important;
+            }
+            .bg-shape, .washi-tape, .star-glow, .floating-decor {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center">
+
+    <!-- Background Decorative SVGs -->
+    <svg class="bg-shape animate-float" style="top: 2%; right: 2%; width: 120px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FBCFE8" d="M45.7,-76.4C58.9,-69.3,69.1,-55.3,77.5,-40.8C85.8,-26.2,92.2,-11,90.4,3.3C88.6,17.7,78.6,31.2,68.4,43.4C58.1,55.6,47.7,66.4,34.4,73.1C21.1,79.8,5,82.4,-10.1,80.7C-25.2,79,-39.2,73,-51.7,64.2C-64.2,55.4,-75.2,43.9,-81.4,29.8C-87.6,15.6,-88.9,-1.1,-84.6,-16.1C-80.4,-31,-70.6,-44.1,-58.3,-53.1C-46,-62.1,-31.2,-67.1,-16.9,-71.4C-2.5,-75.7,11.3,-79.3,25.6,-79.6C39.9,-79.9,54.7,-76.9,45.7,-76.4Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="bg-shape animate-float-delayed" style="top: 15%; left: -5%; width: 150px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#DDD6FE" d="M39.6,-66.3C52.4,-57.4,64.5,-47.9,73.2,-35.1C81.9,-22.3,87.1,-6.1,85.2,9.4C83.2,24.8,74.1,39.6,62.2,49.8C50.2,60,35.4,65.6,20.2,70.5C5,75.4,-10.7,79.5,-25.1,76.6C-39.6,73.6,-52.8,63.6,-63.3,51.5C-73.8,39.4,-81.5,25.2,-83.4,10.2C-85.3,-4.8,-81.4,-20.5,-73,-33.1C-64.6,-45.6,-51.7,-54.9,-38.3,-63.6C-24.9,-72.3,-10.9,-80.4,2,-83.1C14.9,-85.8,26.8,-75.2,39.6,-66.3Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="bg-shape animate-float" style="bottom: 5%; right: 8%; width: 180px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#BAE6FD" d="M49.2,-71.4C63.1,-62.6,73.3,-48.1,80.1,-32.1C87,-16,90.4,1.5,86.3,17.2C82.1,32.8,70.4,46.6,56.7,56.9C43,67.2,27.3,74,10.8,77C-5.7,80,-23,79.2,-38.3,72.2C-53.6,65.1,-66.9,51.8,-75.8,35.9C-84.7,20,-89.2,1.5,-84.9,-14.8C-80.6,-31,-67.5,-45,-53.1,-53.8C-38.6,-62.7,-22.8,-66.3,-6.4,-67.6C10,-68.9,20.1,-68.1,35.3,-80.2Z" transform="translate(100 100)" />
+    </svg>
+
+    <!-- Glowing Stars -->
+    <svg class="star-glow absolute" style="top: 10%; right: 20%; width: 35px; z-index: -1;" viewBox="0 0 24 24" fill="#FCD34D" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.8 9.2H22L16.2 13.8L18.4 21L12 16.4L5.6 21L7.8 13.8L2 9.2H9.2L12 2Z"/>
+    </svg>
+    <svg class="star-glow absolute" style="top: 35%; left: 8%; width: 25px; z-index: -1;" viewBox="0 0 24 24" fill="#FCD34D" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.8 9.2H22L16.2 13.8L18.4 21L12 16.4L5.6 21L7.8 13.8L2 9.2H9.2L12 2Z"/>
+    </svg>
+    <svg class="star-glow absolute" style="bottom: 20%; right: 12%; width: 45px; z-index: -1;" viewBox="0 0 24 24" fill="#FBCFE8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.8 9.2H22L16.2 13.8L18.4 21L12 16.4L5.6 21L7.8 13.8L2 9.2H9.2L12 2Z"/>
+    </svg>
+
+    <div class="w-full max-w-lg space-y-10 pb-10 relative z-10">
+
+        <div class="text-center no-print mt-4 mb-8">
+            <button onclick="window.print()" class="group relative bg-pink-500 hover:bg-pink-400 text-white font-black py-4 px-8 rounded-full shadow-[0_6px_0_#db2777] active:shadow-[0_0px_0_#db2777] active:translate-y-[6px] transition-all flex items-center justify-center gap-3 mx-auto text-lg tracking-wide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 group-hover:animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                اطبع ملفي السحري (PDF)
+            </button>
+            <p class="text-sm font-bold text-slate-500 mt-4 bg-white/50 inline-block px-4 py-1 rounded-full border border-pink-100">✨ اضغط هنا لحفظ الملف وإرساله للمعلمة ✨</p>
+        </div>
+
+        <header class="diary-page rounded-[2.5rem] p-8 md:p-10 text-center mt-2">
+            <div class="washi-tape"></div>
+            <div class="relative inline-block mb-6">
+                <div class="floating-decor absolute -top-4 -right-4 w-12 h-12 bg-yellow-300 rounded-full flex items-center justify-center transform rotate-12 shadow-sm text-2xl border-4 border-white animate-bounce">👑</div>
+                <div class="w-32 h-32 mx-auto bg-gradient-to-tr from-pink-400 via-purple-400 to-blue-300 rounded-full flex items-center justify-center shadow-[inset_0_0_20px_rgba(255,255,255,0.6)] text-white text-6xl font-black border-[6px] border-white">
+                    ف
+                </div>
+            </div>
+            <h1 class="text-4xl font-black text-slate-800 mb-8 tracking-wide drop-shadow-sm">ملف إنجاز</h1>
+            
+            <div class="bg-white/70 rounded-3xl p-6 space-y-4 text-xl font-black text-slate-700 border-4 border-white shadow-sm relative overflow-hidden text-right">
+                <div class="absolute top-4 right-4 w-3 h-3 rounded-full bg-pink-300 floating-decor"></div>
+                <div class="absolute top-4 left-4 w-3 h-3 rounded-full bg-blue-300 floating-decor"></div>
+                <div class="absolute bottom-4 right-4 w-3 h-3 rounded-full bg-purple-300 floating-decor"></div>
+                <div class="absolute bottom-4 left-4 w-3 h-3 rounded-full bg-yellow-300 floating-decor"></div>
+
+                <p class="flex justify-between items-center border-b-2 border-dashed border-pink-200 pb-3">
+                    <span class="bg-pink-100 text-pink-600 px-4 py-1 rounded-2xl">الاسم</span> 
+                    <span>فرح زبير محمد</span>
+                </p>
+                <p class="flex justify-between items-center border-b-2 border-dashed border-pink-200 pb-3">
+                    <span class="bg-purple-100 text-purple-600 px-4 py-1 rounded-2xl">الصف</span> 
+                    <span>ثالث / أ</span>
+                </p>
+                <p class="flex justify-between items-center">
+                    <span class="bg-blue-100 text-blue-600 px-4 py-1 rounded-2xl">العمر</span> 
+                    <span>٩ سنوات</span>
+                </p>
+            </div>
+        </header>
+
+        <section class="diary-page rounded-[2.5rem] p-8 md:p-10 text-center">
+            <div class="washi-tape washi-blue"></div>
+            <h2 class="text-3xl font-black text-purple-600 section-title mb-8">إليكِ معلمتي 🌸</h2>
+            
+            <div class="relative bg-white/70 p-8 rounded-[2rem] border-2 border-dashed border-purple-300 text-lg md:text-xl leading-loose text-slate-700 font-bold shadow-sm">
+                <span class="floating-decor absolute -top-5 -right-5 text-4xl transform rotate-12">🎀</span>
+                منكِ تعلمنا أن للنجاح قيمة ومعنى، ومنكِ تعلمنا كيف يكون التفاني والإخلاص في العمل، ومعكِ آمنا أن لا مستحيل في سبيل الإبداع والرقي، لذا فُرض علينا تكريمكِ بأكاليل الزهور الجورية.
+            </div>
+
+            <div class="mt-8 bg-gradient-to-r from-purple-200 to-pink-200 text-purple-900 font-black text-xl md:text-2xl py-4 px-8 rounded-full inline-flex items-center gap-3 border-4 border-white shadow-lg transform -rotate-2 hover:rotate-0 transition-transform cursor-default">
+                الأستاذة / شريفه عاكور
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section class="diary-page rounded-[2.5rem] p-8 md:p-10 text-center">
+            <div class="washi-tape washi-purple"></div>
+            <h2 class="text-3xl font-black text-blue-500 section-title mb-8">الأذكار اليومية ✨</h2>
+            
+            <div class="space-y-6 mt-4 text-right">
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 p-6 md:p-8 rounded-[2rem] border-[3px] border-yellow-200 shadow-sm relative">
+                    <div class="floating-decor absolute -right-6 md:-right-8 top-1/2 -translate-y-1/2 text-5xl md:text-6xl animate-bounce">☀️</div>
+                    <h3 class="font-black text-yellow-600 mb-5 text-2xl border-b-2 border-dashed border-yellow-300 pb-2 inline-block">أذكار الصباح</h3>
+                    <ul class="text-base md:text-lg text-slate-700 leading-loose space-y-4 font-bold pr-4 md:pr-8">
+                        <li class="relative before:content-['🌷'] before:absolute before:-right-8 before:top-0">أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</li>
+                        <li class="relative before:content-['🌷'] before:absolute before:-right-8 before:top-0">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</li>
+                        <li class="relative before:content-['🌷'] before:absolute before:-right-8 before:top-0">بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (٣ مرات).</li>
+                        <li class="relative before:content-['🌷'] before:absolute before:-right-8 before:top-0">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً (٣ مرات).</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 md:p-8 rounded-[2rem] border-[3px] border-indigo-200 shadow-sm relative mt-8">
+                    <div class="floating-decor absolute -right-6 md:-right-8 top-1/2 -translate-y-1/2 text-5xl md:text-6xl animate-bounce" style="animation-delay: 1s;">🌙</div>
+                    <h3 class="font-black text-indigo-600 mb-5 text-2xl border-b-2 border-dashed border-indigo-300 pb-2 inline-block">أذكار المساء</h3>
+                    <ul class="text-base md:text-lg text-slate-700 leading-loose space-y-4 font-bold pr-4 md:pr-8">
+                        <li class="relative before:content-['⭐'] before:absolute before:-right-8 before:top-0">أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</li>
+                        <li class="relative before:content-['⭐'] before:absolute before:-right-8 before:top-0">اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.</li>
+                        <li class="relative before:content-['⭐'] before:absolute before:-right-8 before:top-0">أعوذ بكلمات الله التامات من شر ما خلق (٣ مرات).</li>
+                        <li class="relative before:content-['⭐'] before:absolute before:-right-8 before:top-0">اللهم أجرني من النار (٧ مرات).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="diary-page rounded-[2.5rem] p-8 md:p-10 text-center">
+            <div class="washi-tape"></div>
+            <h2 class="text-3xl font-black text-pink-500 section-title mb-8">جدول الحصص 📅</h2>
+            
+            <div class="overflow-hidden mt-4 rounded-3xl border-4 border-white shadow-sm bg-white/70">
+                <table class="w-full text-base md:text-lg text-center border-collapse">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-pink-200 to-purple-200 text-purple-900">
+                            <th class="p-4 md:p-5 border-b-4 border-white font-black">اليوم</th>
+                            <th class="p-4 md:p-5 border-b-4 border-white font-black">الرياضيات</th>
+                        </tr>
+                    </thead>
+                    <tbody class="font-bold text-slate-700">
+                        <tr class="hover:bg-white/90 transition-colors">
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100 border-l-4 border-white bg-pink-50 text-pink-600">الأحد</td>
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100">الحصة الخامسة</td>
+                        </tr>
+                        <tr class="hover:bg-white/90 transition-colors">
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100 border-l-4 border-white bg-pink-50 text-pink-600">الاثنين</td>
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100">الحصة الرابعة و الخامسة</td>
+                        </tr>
+                        <tr class="hover:bg-white/90 transition-colors">
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100 border-l-4 border-white bg-pink-50 text-pink-600">الثلاثاء</td>
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100">الحصة الأولى و الثانية</td>
+                        </tr>
+                        <tr class="hover:bg-white/90 transition-colors">
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100 border-l-4 border-white bg-pink-50 text-pink-600">الأربعاء</td>
+                            <td class="p-4 md:p-5 border-b-2 border-pink-100">الحصة الأولى و الثانية</td>
+                        </tr>
+                        <tr class="hover:bg-white/90 transition-colors">
+                            <td class="p-4 md:p-5 border-l-4 border-white bg-pink-50 text-pink-600">الخميس</td>
+                            <td class="p-4 md:p-5">الحصة الثانية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section class="diary-page rounded-[2.5rem] p-6 md:p-10 text-center">
+            <div class="washi-tape washi-blue"></div>
+            <h2 class="text-3xl font-black text-teal-500 section-title mb-8">أعمالي ومطوياتي 🎨</h2>
+            
+            <div class="grid grid-cols-1 gap-10 mt-8 pb-8 print-grid pt-4 px-2">
+                
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work1.JPG" alt="عمل فرح 1" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ١</span> <span class="text-pink-400">✨</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work2.JPG" alt="عمل فرح 2" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٢</span> <span class="text-blue-400">🦋</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work3.JPG" alt="عمل فرح 3" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٣</span> <span class="text-yellow-400">⭐</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform -rotate-3 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work4.JPG" alt="عمل فرح 4" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٤</span> <span class="text-purple-400">🎨</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-3 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work5.JPG" alt="عمل فرح 5" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٥</span> <span class="text-pink-400">🌸</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform -rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work6.JPG" alt="عمل فرح 6" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٦</span> <span class="text-teal-400">🌿</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work7.JPG" alt="عمل فرح 7" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٧</span> <span class="text-orange-400">🌟</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work8.JPG" alt="عمل فرح 8" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٨</span> <span class="text-indigo-400">🦄</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work9.JPG" alt="عمل فرح 9" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ٩</span> <span class="text-pink-400">🌺</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform -rotate-3 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work10.JPG" alt="عمل فرح 10" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ١٠</span> <span class="text-blue-400">❄️</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full print-item">
+                    <div class="bg-white p-4 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.1)] transform rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all border-2 border-slate-100">
+                        <img src="work11.JPG" alt="عمل فرح 11" class="w-full h-auto rounded-2xl">
+                        <div class="mt-4 font-black text-slate-500 text-base flex justify-center items-center gap-2"><span>عمل ١١</span> <span class="text-yellow-400">☀️</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="text-center pt-8 pb-12 no-print relative">
+            <div class="inline-block bg-white/60 backdrop-blur-md px-10 py-5 rounded-[2rem] border-2 border-dashed border-pink-300 shadow-sm relative">
+                <span class="floating-decor absolute -top-4 -right-4 text-3xl animate-bounce" style="animation-delay: 0.5s;">💖</span>
+                <span class="floating-decor absolute -bottom-4 -left-4 text-3xl animate-bounce" style="animation-delay: 1.5s;">✨</span>
+                <p class="text-base font-black text-slate-500 leading-loose">
+                    صُنع بحب ومرح 🎨 بواسطة <br>
+                    <a href="https://abdullah-yaqub.github.io/abdullah-portfolio/" target="_blank" class="text-pink-500 hover:text-purple-600 transition-colors underline decoration-wavy decoration-pink-300 underline-offset-4">م. عبدالله يعقوب</a>
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
